@@ -1,0 +1,24 @@
+from collections import Counter
+
+n = int(input("Enter the number of library members: "))
+borrow_counts = []
+
+for i in range(n):
+    count = int(input(f"Enter the number of books borrowed by member {i+1}: "))
+    borrow_counts.append(count)
+
+average = sum(borrow_counts) / n
+highest = max(borrow_counts)
+lowest = min(borrow_counts)
+zero_borrowers = borrow_counts.count(0)
+
+frequency = Counter(borrow_counts)
+mode_count, mode_frequency = frequency.most_common(1)[0]
+
+print("\n--- Library Borrowing Statistics ---")
+print("Average number of books borrowed:", average)
+print("Highest number of books borrowed:", highest)
+print("Lowest number of books borrowed:", lowest)
+print("Number of members who borrowed 0 books:", zero_borrowers)
+print("Most borrowed count (mode):", mode_count)
+print("Frequency of the mode:", mode_frequency)
